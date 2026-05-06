@@ -1,0 +1,76 @@
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+
+const services = [
+    {
+        text: "SEO STRATEGY",
+        image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519",
+    },
+    {
+        text: "SOCIAL FIRST CAMPAIGNS",
+        image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c",
+    },
+    {
+        text: "DIGITAL PR",
+        image: "https://images.unsplash.com/photo-1521336575822-6da63fb45455",
+    },
+    {
+        text: "CREATIVE CONTENT",
+        image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519",
+    },
+];
+
+export default function ServicesMarquee() {
+    const trackRef = useRef(null);
+
+    useEffect(() => {
+        const track = trackRef.current;
+        const totalWidth = track.scrollWidth / 2;
+
+        const tween = gsap.to(track, {
+            x: -totalWidth,
+            duration: 25,
+            ease: "none",
+            repeat: -1,
+        });
+
+        // Pause on hover (Rise at Seven behavior)
+        // track.addEventListener("mouseenter", () => tween.pause());
+        // track.addEventListener("mouseleave", () => tween.resume());
+
+        return () => tween.kill();
+    }, []);
+
+    return (
+        <section className="py-6 overflow-hidden">
+            <div className="relative w-full">
+                <div
+                    ref={trackRef}
+                    className="flex w-max"
+                >
+                    {[...services, ...services].map((item, i) => (
+                        <MarqueeItem key={i} {...item} />
+                    ))}
+                </div>
+            </div>
+        </section>
+    );
+}
+
+function MarqueeItem({ text, image }) {
+    return (
+        <div className="flex items-center gap-4 px-4">
+            <h2 className="text-[9vw] leading-none font-semibold uppercase text-black whitespace-nowrap">
+                {text}
+            </h2>
+
+            <div className="w-[170px] h-[180px] rounded-xl overflow-hidden border border-white/20">
+                <img
+                    src={image}
+                    alt={text}
+                    className="w-full h-full object-cover"
+                />
+            </div>
+        </div>
+    );
+}
