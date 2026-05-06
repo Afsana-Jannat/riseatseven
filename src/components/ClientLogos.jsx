@@ -8,7 +8,7 @@ const logos = [amazon, casio, moonstar, randstad, start];
 
 const ClientLogos = () => {
     return (
-        <section className="bg-white py-12 overflow-hidden">
+        <section className="bg-white py-18 overflow-hidden">
             <div className=" mx-auto px-4 flex items-center gap-16">
 
                 {/* LEFT TEXT */}
