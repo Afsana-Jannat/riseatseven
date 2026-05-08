@@ -35,7 +35,7 @@ const Navbar = () => {
 
     return (
         <header
-            className={`fixed top-0 left-0 w-full z-50 transition-transform duration-500
+            className={`fixed top-0 left-0 p-4 w-full z-50 transition-transform duration-500
             ${hidden ? "-translate-y-full" : "translate-y-0"}`}
         >
             {/* container */}
@@ -53,7 +53,7 @@ const Navbar = () => {
                     {/* Logo */}
                     <div className="flex items-center">
                         <img
-                            src="../../public/logo.png"
+                            src="/public/logo.png"
                             alt="Logo"
                             className="h-22 sm:h-10 md:h-22 w-auto object-contain"
                         />

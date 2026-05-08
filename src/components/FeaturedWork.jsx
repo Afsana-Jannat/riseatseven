@@ -1,5 +1,3 @@
-
-
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -51,7 +49,7 @@ export default function FeaturedWork() {
     const imageRefs = useRef([]);
     const [activeIndex, setActiveIndex] = useState(0);
 
-    // 🔥 TEXT SCROLL TRIGGER
+    // TEXT SCROLL
     useEffect(() => {
         const scroller = containerRef.current;
 
@@ -69,7 +67,7 @@ export default function FeaturedWork() {
         return () => triggers.forEach((t) => t.kill());
     }, []);
 
-    // 🔥 IMAGE ANIMATION (FLOW STYLE)
+    // IMAGE ANIMATION
     useEffect(() => {
         imageRefs.current.forEach((img, i) => {
             if (!img) return;
@@ -77,25 +75,25 @@ export default function FeaturedWork() {
             const offset = i - activeIndex;
 
             gsap.to(img, {
-                opacity: offset === 0 ? 1 : 0.6, // no blur feel, just slight dim
+                opacity: offset === 0 ? 1 : 0.6,
                 scale: offset === 0 ? 1 : 0.92,
-                y: offset * 40,
-                duration: 0.4,
+                y: offset * 40 - activeIndex * 120,
+                duration: 0.5,
                 ease: "power3.out",
             });
         });
     }, [activeIndex]);
 
     return (
-        <section className="bg-[#f8f8f8] p-6">
+        <section className="bg-[#f8f8f8] p-4 md:p-6">
             <div
                 ref={containerRef}
-                className="max-w-[1600px] mx-auto h-[85vh] overflow-y-auto no-scrollbar rounded-xl bg-black text-white"
+                className="max-w-[1800px] mx-auto h-[85vh] overflow-y-auto no-scrollbar rounded-xl bg-black text-white"
             >
-                <div className="flex">
+                <div className="flex flex-col md:flex-row">
 
-                    {/* LEFT TEXT */}
-                    <div className="w-1/2 px-10">
+                    {/* LEFT TEXT (desktop only) */}
+                    <div className="hidden md:block w-1/2 px-10">
                         <div className="sticky top-0 z-10 bg-black pt-40 pb-6">
                             <p className="text-[12px] tracking-[0.25em] uppercase text-white/40">
                                 Featured Work
@@ -124,57 +122,67 @@ export default function FeaturedWork() {
                         </div>
                     </div>
 
-                    {/* RIGHT IMAGE (FLOW LIST) */}
-                    <div className="w-1/2 sticky top-0 pt-2 flex items-center justify-center overflow-hidden">
+                    {/* RIGHT IMAGE */}
+                    <div className="w-full md:w-1/2 sticky top-0 h-screen flex items-center justify-center overflow-hidden">
 
-                        <div className="flex flex-col items-center justify-center gap-[2px]">
-
-                            {/* {works.map((work, i) => (
-                                <img
-                                    key={i}
-                                    ref={(el) => (imageRefs.current[i] = el)}
-                                    src={work.image}
-                                    alt=""
-                                    className="w-[90%] h-[420px] object-cover rounded-xl transition-all duration-500"
-                                />
-                            ))} */}
+                        <div className="flex flex-col items-center justify-center w-full">
 
                             {works.map((work, i) => (
                                 <div
                                     key={i}
                                     ref={(el) => (imageRefs.current[i] = el)}
-                                    className="group relative w-[90%] h-[420px] rounded-xl overflow-hidden cursor-pointer"
+                                    className="group relative w-[95%] h-[300px] md:h-[520px] rounded-2xl overflow-hidden"
                                 >
-                                    {/* IMAGE */}
                                     <img
                                         src={work.image}
                                         alt=""
-                                        className="w-full h-full object-cover transition-all duration-500 group-hover:scale-105 group-hover:opacity-0"
+                                        className="w-full h-full object-cover"
                                     />
 
-                                    {/* 🔥 COLOR OVERLAY */}
-                                    <div
-                                        className={`absolute inset-0 ${work.color} opacity-0 group-hover:opacity-100 transition-all duration-500`}
-                                    />
+                                    {/* hover effect ONLY desktop */}
+                                    <div className="hidden md:block absolute inset-0 overflow-hidden pointer-events-none">
+                                        <div
+                                            className={`
+                                                absolute left-1/2 top-full -translate-x-1/2
+                                                w-0 h-0 rounded-full opacity-0
+                                                ${work.color}
+                                                transition-all duration-700 ease-out
+                                                group-hover:w-[1600px]
+                                                group-hover:h-[1600px]
+                                                group-hover:top-1/2
+                                                group-hover:-translate-y-1/2
+                                                group-hover:opacity-100
+                                            `}
+                                        />
+                                    </div>
 
-                                    {/* TEXT */}
-                                    <div className="absolute top-6 left-6 z-10">
+                                    <div className="hidden md:block absolute inset-0 opacity-0 ${work.color} transition-all duration-700 group-hover:opacity-100" />
+
+                                    {/* desktop hover text */}
+                                    <div className="hidden md:block absolute top-8 left-8 z-10">
                                         <div className="opacity-0 translate-y-6 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 delay-100">
-                                            <h3 className="text-3xl font-semibold text-white">
+                                            <h3 className="text-4xl font-semibold text-white">
                                                 {work.title}
                                             </h3>
-                                            <p className="text-sm text-white/80 mt-1">
+                                            <p className="text-base text-white/80 mt-2">
                                                 {work.year}
                                             </p>
                                         </div>
                                     </div>
+
+                                    {/* mobile title only */}
+                                    <div className="md:hidden absolute bottom-4 left-4 z-10">
+                                        <h3 className=" font-medium text-white">
+                                            {work.title}
+                                        </h3>
+                                    </div>
+
                                 </div>
                             ))}
 
                         </div>
 
                     </div>
-
                 </div>
             </div>
         </section>

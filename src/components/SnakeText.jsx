@@ -56,8 +56,8 @@ export default function SnakeText() {
     }, []);
 
     return (
-        <section className="snake-section py-28">
-            <h1 ref={textRef} className="text-black snake-text">
+        <section className="snake-section md:py-28">
+            <h1 ref={textRef} className="text-black hidden md:block  snake-text">
                 Ready to Rise at Seven?
             </h1>
         </section>
